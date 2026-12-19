@@ -37,6 +37,8 @@
       overscroll-behavior: none;
       touch-action: manipulation;
       -webkit-text-size-adjust: 100%;
+      height: 100vh;
+      max-height: 100vh;
       height: 100dvh;
       max-height: 100dvh;
       overflow: hidden;
@@ -122,6 +124,15 @@
     input[type="range"].hw-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      border: 2px solid #e0f2fe;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.5);
+    }
+    input[type="range"].hw-slider::-moz-range-thumb {
       width: 18px;
       height: 18px;
       border-radius: 50%;
@@ -342,8 +353,19 @@
       font-size: 9px;
       color: #94a3b8;
     }
+    .black-key .key-label-sub {
+      font-size: 7.5px;
+      font-weight: 700;
+      color: #67e8f9;
+      line-height: 1;
+      margin-top: 1px;
+      letter-spacing: -0.03em;
+      pointer-events: none;
+    }
     .black-key.pressed .key-label-main,
-    .black-key.held .key-label-main {
+    .black-key.held .key-label-main,
+    .black-key.pressed .key-label-sub,
+    .black-key.held .key-label-sub {
       color: #ffffff;
     }
 
@@ -508,6 +530,7 @@
     }
     html.is-ipad #micCheckBtn,
     html.is-ipad #tunerSensBtn,
+    html.is-ipad #tunerResonanceToggleBtn,
     html.is-ipad .rec-rate-btn,
     html.is-ipad #recDownloadBtn,
     html.is-ipad #recClearBtn {
@@ -518,7 +541,19 @@
     html.is-ipad .hw-slider {
       height: 8px;
     }
+    html.is-ipad #tunerResModeSelect {
+      font-size: 11px !important;
+      padding: 2px 6px !important;
+      max-width: 118px;
+    }
+    html.is-ipad #tunerResonanceBox {
+      width: 262px !important;
+    }
     html.is-ipad .hw-slider::-webkit-slider-thumb {
+      width: 22px;
+      height: 22px;
+    }
+    html.is-ipad .hw-slider::-moz-range-thumb {
       width: 22px;
       height: 22px;
     }
@@ -689,7 +724,7 @@
             <span id="metroTabDot" class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
           </button>
           <button type="button" data-tab="tuner" class="tab-btn px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold rounded-t-lg border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap flex items-center gap-1">
-            <span>チューナー</span>
+            <span>チューナー・響き</span>
             <span id="tunerTabDot" class="w-1.5 h-1.5 rounded-full bg-slate-600"></span>
           </button>
           <button type="button" data-tab="recorder" class="tab-btn px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold rounded-t-lg border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap flex items-center gap-1">
@@ -874,44 +909,75 @@
           </div>
         </div>
 
-        <!-- TAB 4: Realtime Microphone Tuner -->
+        <!-- TAB 4: Realtime Microphone Tuner & Harmonic Resonance Check -->
         <div id="tab-tuner" class="tab-panel col-start-1 row-start-1 transition-opacity duration-150 invisible pointer-events-none opacity-0" aria-hidden="true">
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-            <div class="md:col-span-3 flex items-center gap-2.5">
-              <button id="tunerToggleBtn" type="button" class="hw-btn active-cyan px-4 py-2.5 rounded-xl text-xs font-bold shrink-0">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
+            <div class="md:col-span-3 flex items-center gap-2">
+              <button id="tunerToggleBtn" type="button" class="hw-btn active-cyan px-3.5 py-2.5 rounded-xl text-xs font-bold shrink-0">
                 マイク起動
               </button>
               <div class="min-w-0 flex-1">
-                <div id="tunerStatusMsg" class="text-[11px] text-slate-400 leading-snug">
-                  マイクを許可すると楽器の音程をリアルタイム測定します
+                <div id="tunerStatusMsg" class="text-[10px] sm:text-[11px] text-slate-400 leading-tight truncate">
+                  音程と響きをリアルタイム測定
                 </div>
-                <div class="mt-1 flex items-center gap-1.5">
+                <div class="mt-1 flex items-center gap-1">
                   <div class="flex-1 h-1.5 bg-slate-900 rounded-full border border-slate-800 overflow-hidden">
                     <div id="tunerInputBar" class="h-full w-0 bg-emerald-400 transition-[width] duration-75"></div>
                   </div>
                   <button id="tunerSensBtn" type="button" class="px-1.5 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[9px] font-bold text-emerald-300 border border-slate-700 shrink-0">感度: 高</button>
+                  <button id="tunerResonanceToggleBtn" type="button" class="px-1.5 py-0.5 rounded bg-cyan-950/70 hover:bg-cyan-900/70 text-[9px] font-bold text-cyan-300 border border-cyan-500/50 shrink-0">響き: ON</button>
                 </div>
               </div>
             </div>
 
-            <div class="md:col-span-9 oled-screen rounded-xl px-4 py-2.5 flex flex-col sm:flex-row items-center gap-4">
-              <div class="flex items-baseline gap-2 min-w-[110px] justify-center sm:justify-start">
-                <span id="tunerNote" class="text-3xl font-extrabold text-white">--</span>
-                <span id="tunerHz" class="text-xs text-slate-400">--- Hz</span>
+            <div class="md:col-span-9 oled-screen rounded-xl px-3 py-2 flex flex-col sm:flex-row items-center gap-2.5">
+              <!-- Smile Feedback + Note/Hz -->
+              <div class="flex items-center gap-2 shrink-0">
+                <div id="tunerFaceWrap" class="flex flex-col items-center justify-center shrink-0" title="音程と倍音の響きに応じた表情ガイド">
+                  <svg id="tunerFaceSvg" class="w-10 h-10 transition-transform duration-150" viewBox="0 0 44 44" aria-label="響きと音程の表情ガイド">
+                    <circle id="tunerFaceRing" cx="22" cy="22" r="19" fill="#0f172a" stroke="#475569" stroke-width="2.5"></circle>
+                    <circle id="tunerEyeL" cx="15.5" cy="17.5" r="2.2" fill="#94a3b8"></circle>
+                    <circle id="tunerEyeR" cx="28.5" cy="17.5" r="2.2" fill="#94a3b8"></circle>
+                    <path id="tunerMouth" d="M 15 27 Q 22 27 29 27" fill="none" stroke="#94a3b8" stroke-width="2.6" stroke-linecap="round"></path>
+                  </svg>
+                </div>
+                <div class="min-w-[82px]">
+                  <div class="flex items-baseline gap-1.5">
+                    <span id="tunerNote" class="text-2xl sm:text-3xl font-extrabold text-white leading-none">--</span>
+                    <span id="tunerHz" class="text-[10px] sm:text-xs text-slate-400 whitespace-nowrap">--- Hz</span>
+                  </div>
+                  <div id="tunerFaceMsg" class="text-[9px] font-bold text-slate-400 mt-0.5 whitespace-nowrap">待機中</div>
+                </div>
               </div>
 
               <!-- Cent Meter -->
-              <div class="flex-1 w-full">
+              <div class="flex-1 w-full min-w-[130px]">
                 <div class="flex justify-between text-[10px] text-slate-400 font-bold mb-1">
-                  <span>-50 ct (低い)</span>
+                  <span>-50 ct (低)</span>
                   <span id="tunerCentText" class="text-emerald-400 font-extrabold">0 ct</span>
-                  <span>+50 ct (高い)</span>
+                  <span>+50 ct (高)</span>
                 </div>
-                <div class="relative h-4 bg-slate-900 rounded-full border border-slate-700 overflow-hidden">
+                <div class="relative h-3.5 bg-slate-900 rounded-full border border-slate-700 overflow-hidden">
                   <div class="absolute left-1/2 top-0 bottom-0 w-0.5 bg-emerald-400/70 -translate-x-1/2"></div>
                   <div class="absolute left-[45%] right-[45%] top-0 bottom-0 bg-emerald-500/15"></div>
                   <div id="tunerNeedle" class="absolute top-0.5 bottom-0.5 w-3 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee] transition-all duration-75" style="left: calc(50% - 6px);"></div>
                 </div>
+              </div>
+
+              <!-- Harmonic Overtones & Live Spectrum (響きチェック) -->
+              <div id="tunerResonanceBox" class="w-full sm:w-[215px] md:w-[235px] shrink-0 bg-[#070b10] border border-slate-800/90 rounded-lg px-2 py-1">
+                <div class="flex items-center justify-between gap-1 text-[9px] font-bold mb-0.5">
+                  <div class="flex items-center gap-1 min-w-0">
+                    <span class="text-cyan-300 shrink-0">響き</span>
+                    <select id="tunerResModeSelect" aria-label="響き判定の楽器モード" class="bg-slate-900 text-cyan-200 border border-slate-700/90 rounded px-1 py-0 text-[9px] font-bold leading-tight max-w-[112px] truncate focus:outline-none focus:border-cyan-400 cursor-pointer">
+                      <option value="standard">標準（金管・弦）</option>
+                      <option value="woodwind">フルート・クラ</option>
+                      <option value="vocal">声（合唱）</option>
+                    </select>
+                  </div>
+                  <span id="tunerResonanceLabel" class="text-slate-400 shrink-0">待機中</span>
+                </div>
+                <canvas id="tunerSpectrumCanvas" width="220" height="44" class="w-full h-[42px] block rounded"></canvas>
               </div>
             </div>
           </div>
@@ -1128,6 +1194,7 @@
 
         // Tuner
         tunerRunning: false,
+        tunerResMode: 'standard',
 
         // Recorder
         recRunning: false,
@@ -1151,6 +1218,7 @@
         if (typeof saved.subVol8 === 'number' && saved.subVol8 >= 0 && saved.subVol8 <= 1) state.subVol8 = saved.subVol8;
         if (typeof saved.subVol3 === 'number' && saved.subVol3 >= 0 && saved.subVol3 <= 1) state.subVol3 = saved.subVol3;
         if (typeof saved.subVol16 === 'number' && saved.subVol16 >= 0 && saved.subVol16 <= 1) state.subVol16 = saved.subVol16;
+        if (['standard', 'woodwind', 'vocal'].includes(saved.tunerResMode)) state.tunerResMode = saved.tunerResMode;
       } catch (e) { /* ignore storage errors */ }
 
       function savePrefs() {
@@ -1167,7 +1235,8 @@
             subdivision: state.subdivision,
             subVol8: state.subVol8,
             subVol3: state.subVol3,
-            subVol16: state.subVol16
+            subVol16: state.subVol16,
+            tunerResMode: state.tunerResMode
           }));
         } catch (e) { /* ignore */ }
       }
@@ -1757,6 +1826,14 @@
 
           keyEl.appendChild(centBadge);
           keyEl.appendChild(mainLbl);
+
+          if (state.transpose !== 0) {
+            const subLbl = document.createElement('span');
+            subLbl.className = 'key-label-sub';
+            subLbl.textContent = NOTE_NAMES_EN[soundingPc];
+            keyEl.appendChild(subLbl);
+          }
+
           piano.appendChild(keyEl);
         });
 
@@ -2291,9 +2368,168 @@
       let tunerZeroGain = null;
       let tunerRafId = null;
       let tunerBuffer = new Float32Array(2048);
+      let tunerFreqData = new Uint8Array(1024);
       let tunerSmoothFreq = null;
       let tunerSilentFrames = 0;
       let tunerHighSens = true;
+      let tunerResonanceEnabled = true;
+
+      // Evaluate harmonics 1..6 & mode-specific resonance from FFT magnitude data
+      function analyzeHarmonics(freqData, fundamentalFreq, sampleRate, fftSize, mode = 'standard') {
+        if (!freqData || !freqData.length || !Number.isFinite(fundamentalFreq) || fundamentalFreq <= 0) return null;
+        const binHz = sampleRate / fftSize;
+        const maxBin = freqData.length - 1;
+        const harmonics = [];
+        for (let h = 1; h <= 6; h++) {
+          const targetHz = fundamentalFreq * h;
+          const centerBin = Math.round(targetHz / binHz);
+          if (centerBin < 1 || centerBin >= maxBin) {
+            harmonics.push(0);
+            continue;
+          }
+          // Search ±1 bin (or ±2 for higher harmonics) to handle spectral leakage cleanly
+          const span = h >= 4 ? 2 : 1;
+          let peak = 0;
+          for (let b = Math.max(1, centerBin - span); b <= Math.min(maxBin, centerBin + span); b++) {
+            if (freqData[b] > peak) peak = freqData[b];
+          }
+          harmonics.push(peak / 255);
+        }
+        const f1 = harmonics[0] || 0.001;
+        let richness = 0;
+        let activeUpperCount = 0;
+        let label = '基音中心';
+        let labelCls = 'text-amber-300';
+        let centTolerance = 6;
+        let greatThreshold = 0.42;
+
+        if (mode === 'woodwind') {
+          // Flute (warm f1 + h2/h3) & Clarinet (odd harmonics f1 + h3/h5): reward solid core + warm/odd overtones
+          const f1Clarity = Math.min(1, f1 / 0.55);
+          const fluteCore = (harmonics[1] + harmonics[2]) / 2;
+          const clarCore = (harmonics[2] + harmonics[4]) / 2;
+          const coreOvertones = Math.max(fluteCore, clarCore);
+          activeUpperCount = [harmonics[1], harmonics[2], harmonics[4]].filter(v => v >= Math.max(0.12, f1 * 0.18)).length;
+          richness = Math.min(1, f1Clarity * 0.35 + (coreOvertones / Math.max(0.22, f1)) * 0.40 + (activeUpperCount / 3) * 0.35);
+          greatThreshold = 0.40;
+          if (richness >= 0.52) { label = '澄んだ響き ✨'; labelCls = 'text-emerald-300'; }
+          else if (richness >= 0.28) { label = 'バランス良好'; labelCls = 'text-cyan-300'; }
+          else { label = '息・芯を意識'; labelCls = 'text-amber-300'; }
+        } else if (mode === 'vocal') {
+          // Choir / Singing voice: warm h2-h4 + singer's formant / head resonance band (2.0kHz - 3.8kHz)
+          const warmHarmonics = harmonics[1] * 0.45 + harmonics[2] * 0.35 + harmonics[3] * 0.20;
+          activeUpperCount = [harmonics[1], harmonics[2], harmonics[3]].filter(v => v >= Math.max(0.15, f1 * 0.20)).length;
+          const formStart = Math.max(1, Math.floor(2000 / binHz));
+          const formEnd = Math.min(maxBin, Math.ceil(3800 / binHz));
+          let formantPeak = 0;
+          for (let b = formStart; b <= formEnd; b++) {
+            if (freqData[b] > formantPeak) formantPeak = freqData[b];
+          }
+          const formantNorm = formantPeak / 255;
+          richness = Math.min(1, (warmHarmonics / Math.max(0.25, f1)) * 0.45 + (activeUpperCount / 3) * 0.25 + Math.min(1, formantNorm / 0.45) * 0.35);
+          centTolerance = 8; // Slightly wider tolerance for natural vocal vibrato
+          greatThreshold = 0.40;
+          if (richness >= 0.52) { label = '頭声 豊か ✨'; labelCls = 'text-emerald-300'; }
+          else if (richness >= 0.28) { label = '響き 標準'; labelCls = 'text-cyan-300'; }
+          else { label = '響きを前へ'; labelCls = 'text-amber-300'; }
+        } else {
+          // Standard (Brass, Sax, Oboe, Strings): rich 2nd..6th overtone series
+          const upperAvg = (harmonics[1] + harmonics[2] + harmonics[3] + harmonics[4] + harmonics[5]) / 5;
+          activeUpperCount = harmonics.slice(1).filter(v => v >= Math.max(0.18, f1 * 0.25)).length;
+          richness = Math.min(1, (upperAvg / Math.max(0.25, f1)) * 0.65 + (activeUpperCount / 5) * 0.45);
+          if (richness >= 0.55) { label = '倍音 豊か ✨'; labelCls = 'text-emerald-300'; }
+          else if (richness >= 0.30) { label = '倍音 標準'; labelCls = 'text-cyan-300'; }
+          else { label = '基音中心'; labelCls = 'text-amber-300'; }
+        }
+        return { harmonics, richness, activeUpperCount, label, labelCls, centTolerance, greatThreshold };
+      }
+
+      function updateTunerFace(mode, msgText) {
+        const ring = document.getElementById('tunerFaceRing');
+        const eyeL = document.getElementById('tunerEyeL');
+        const eyeR = document.getElementById('tunerEyeR');
+        const mouth = document.getElementById('tunerMouth');
+        const svg = document.getElementById('tunerFaceSvg');
+        const faceMsg = document.getElementById('tunerFaceMsg');
+        if (!ring || !mouth) return;
+
+        const styles = {
+          idle:   { stroke: '#475569', fill: '#0f172a', eye: '#94a3b8', mouth: 'M 15 27 Q 22 27 29 27', scale: 'scale(1)',    textCls: 'text-slate-400' },
+          great:  { stroke: '#34d399', fill: '#064e3b', eye: '#ecfdf5', mouth: 'M 13 24 Q 22 34 31 24', scale: 'scale(1.08)', textCls: 'text-emerald-300' },
+          good:   { stroke: '#22d3ee', fill: '#083344', eye: '#ecfeff', mouth: 'M 14 25 Q 22 31 30 25', scale: 'scale(1.03)', textCls: 'text-cyan-300' },
+          close:  { stroke: '#fbbf24', fill: '#451a03', eye: '#fef3c7', mouth: 'M 15 27 Q 22 25 29 27', scale: 'scale(1)',    textCls: 'text-amber-300' },
+          off:    { stroke: '#fb7185', fill: '#4c0519', eye: '#ffe4e6', mouth: 'M 14 29 Q 22 22 30 29', scale: 'scale(0.97)', textCls: 'text-rose-300' }
+        };
+        const st = styles[mode] || styles.idle;
+        ring.setAttribute('stroke', st.stroke);
+        ring.setAttribute('fill', st.fill);
+        eyeL.setAttribute('fill', st.eye);
+        eyeR.setAttribute('fill', st.eye);
+        mouth.setAttribute('stroke', st.stroke);
+        mouth.setAttribute('d', st.mouth);
+        if (svg) svg.style.transform = st.scale;
+        if (faceMsg) {
+          faceMsg.textContent = msgText || '待機中';
+          faceMsg.className = `text-[9px] font-bold mt-0.5 whitespace-nowrap ${st.textCls}`;
+        }
+      }
+
+      function drawResonanceCanvas(freqData, harmonicInfo) {
+        const canvas = document.getElementById('tunerSpectrumCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const W = canvas.width;
+        const H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        // Background grid line
+        ctx.fillStyle = '#070b10';
+        ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = 'rgba(51, 65, 85, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(0, H - 11);
+        ctx.lineTo(W, H - 11);
+        ctx.stroke();
+
+        // Left half: live FFT frequency spectrum silhouette (bars across musical range)
+        const specW = Math.floor(W * 0.48);
+        const barCount = 24;
+        const barW = Math.max(2, Math.floor(specW / barCount) - 1);
+        const plotH = H - 13;
+        if (freqData) {
+          for (let i = 0; i < barCount; i++) {
+            // Log-spaced bin mapping so low-mid fundamentals & upper overtones are both clear
+            const frac = i / (barCount - 1);
+            const bin = Math.min(freqData.length - 1, Math.max(1, Math.round(Math.pow(180, frac))));
+            const val = freqData[bin] / 255;
+            const bh = Math.max(1, Math.round(val * plotH));
+            ctx.fillStyle = val > 0.55 ? '#22d3ee' : 'rgba(56, 189, 248, 0.55)';
+            ctx.fillRect(i * (barW + 1) + 2, H - 12 - bh, barW, bh);
+          }
+        }
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 8px sans-serif';
+        ctx.fillText('周波数分布', 4, H - 2);
+
+        // Right half: 1st–6th Harmonic Overtone Bars
+        const hStart = specW + 8;
+        const hAreaW = W - hStart - 2;
+        const hColW = Math.floor(hAreaW / 6);
+        const hColors = ['#38bdf8', '#34d399', '#34d399', '#fbbf24', '#fbbf24', '#f472b6'];
+        const harms = harmonicInfo ? harmonicInfo.harmonics : [0, 0, 0, 0, 0, 0];
+        for (let i = 0; i < 6; i++) {
+          const x = hStart + i * hColW;
+          const v = harms[i] || 0;
+          const bh = Math.max(2, Math.round(v * plotH));
+          ctx.fillStyle = v > 0.08 ? hColors[i] : '#1e293b';
+          ctx.fillRect(x + 2, H - 12 - bh, Math.max(6, hColW - 4), bh);
+          ctx.fillStyle = '#94a3b8';
+          ctx.font = 'bold 8px sans-serif';
+          ctx.fillText(String(i + 1), x + Math.floor(hColW / 2) - 2, H - 2);
+        }
+      }
 
       // Fast 2-stage NSDF pitch detector (coarse 2x downsampled search + full-rate fine refinement)
       function detectPitchNSDF(buf, sampleRate, highSens) {
@@ -2472,10 +2708,60 @@
             centText.className = 'text-amber-300 font-extrabold';
             needle.className = 'absolute top-0.5 bottom-0.5 w-3 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24] transition-all duration-75';
           }
+
+          if (tunerResonanceEnabled) {
+            if (tunerFreqData.length !== tunerAnalyser.frequencyBinCount) {
+              tunerFreqData = new Uint8Array(tunerAnalyser.frequencyBinCount);
+            }
+            tunerAnalyser.getByteFrequencyData(tunerFreqData);
+            const hInfo = analyzeHarmonics(tunerFreqData, freq, audioCtx.sampleRate, tunerAnalyser.fftSize, state.tunerResMode);
+            drawResonanceCanvas(tunerFreqData, hInfo);
+
+            const resLbl = document.getElementById('tunerResonanceLabel');
+            if (resLbl && hInfo) {
+              resLbl.textContent = hInfo.label;
+              resLbl.className = hInfo.labelCls + ' shrink-0';
+            }
+
+            const absC = Math.abs(cents);
+            const okTol = hInfo ? hInfo.centTolerance : 6;
+            const greatThr = hInfo ? hInfo.greatThreshold : 0.42;
+            if (hInfo && absC <= okTol && hInfo.richness >= greatThr) {
+              updateTunerFace('great', '良い響き!');
+            } else if (absC <= okTol) {
+              updateTunerFace('good', '音程OK');
+            } else if (absC <= 15) {
+              updateTunerFace('close', cents > 0 ? 'やや高め ▼' : 'やや低め ▲');
+            } else {
+              updateTunerFace('off', cents > 0 ? '高い ▼' : '低い ▲');
+            }
+          }
         } else {
           tunerSilentFrames++;
           if (tunerSilentFrames > 18) {
             tunerSmoothFreq = null;
+            if (tunerResonanceEnabled) {
+              updateTunerFace('idle', '音を出して測定');
+              const resLbl = document.getElementById('tunerResonanceLabel');
+              if (resLbl) {
+                resLbl.textContent = '待機中';
+                resLbl.className = 'text-slate-400';
+              }
+              const tunerResModeSelect = document.getElementById('tunerResModeSelect');
+        if (tunerResModeSelect) {
+          tunerResModeSelect.value = state.tunerResMode;
+          tunerResModeSelect.addEventListener('change', (e) => {
+            const val = e.target.value;
+            if (['standard', 'woodwind', 'vocal'].includes(val)) {
+              state.tunerResMode = val;
+              savePrefs();
+              const modeNames = { standard: '標準（金管・弦）', woodwind: 'フルート・クラ', vocal: '声（合唱）' };
+              showToast(`響きモード: ${modeNames[val]}`);
+            }
+          });
+        }
+        drawResonanceCanvas(null, null);
+            }
           }
         }
 
@@ -2552,6 +2838,13 @@
           tunerSmoothFreq = null;
           const bar = document.getElementById('tunerInputBar');
           if (bar) bar.style.width = '0%';
+          updateTunerFace('idle', '待機中');
+          const resLbl = document.getElementById('tunerResonanceLabel');
+          if (resLbl) {
+            resLbl.textContent = '待機中';
+            resLbl.className = 'text-slate-400';
+          }
+          drawResonanceCanvas(null, null);
           unlockIosPlaybackSession();
           btn.textContent = 'マイク起動';
           btn.className = 'hw-btn active-cyan px-4 py-2.5 rounded-xl text-xs font-bold shrink-0';
@@ -3333,6 +3626,24 @@
           b.classList.toggle('text-emerald-300', tunerHighSens);
           b.classList.toggle('text-slate-300', !tunerHighSens);
         });
+        document.getElementById('tunerResonanceToggleBtn').addEventListener('click', () => {
+          tunerResonanceEnabled = !tunerResonanceEnabled;
+          const b = document.getElementById('tunerResonanceToggleBtn');
+          b.textContent = tunerResonanceEnabled ? '響き: ON' : '響き: OFF';
+          b.classList.toggle('text-cyan-300', tunerResonanceEnabled);
+          b.classList.toggle('border-cyan-500/50', tunerResonanceEnabled);
+          b.classList.toggle('bg-cyan-950/70', tunerResonanceEnabled);
+          b.classList.toggle('text-slate-400', !tunerResonanceEnabled);
+          b.classList.toggle('border-slate-700', !tunerResonanceEnabled);
+          b.classList.toggle('bg-slate-800', !tunerResonanceEnabled);
+          const box = document.getElementById('tunerResonanceBox');
+          const face = document.getElementById('tunerFaceWrap');
+          const faceMsg = document.getElementById('tunerFaceMsg');
+          if (box) box.classList.toggle('hidden', !tunerResonanceEnabled);
+          if (face) face.classList.toggle('hidden', !tunerResonanceEnabled);
+          if (faceMsg) faceMsg.classList.toggle('hidden', !tunerResonanceEnabled);
+        });
+        drawResonanceCanvas(null, null);
 
         // Recorder controls
         document.getElementById('recToggleBtn').addEventListener('click', toggleRecording);
