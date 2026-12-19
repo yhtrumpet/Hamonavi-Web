@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <meta name="apple-mobile-web-app-title" content="Harmony Pro" />
+  <meta name="apple-mobile-web-app-title" content="ハモナビ" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0d1015" />
-  <title>Harmony Director Pro — 純正律・合奏トレーニングWebアプリ</title>
+  <title>ハモナビ（HamoNavi） — 純正律・合奏トレーニングWebアプリ</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     :root {
@@ -388,6 +388,155 @@
       box-shadow: 0 0 10px #22d3ee;
     }
 
+    /* iPad ONLY (applied exclusively when JS detects iPadOS; smartphones & PCs are 100% untouched) */
+    html.is-ipad main.app-main {
+      gap: 10px !important;
+      padding: 10px 14px !important;
+    }
+    html.is-ipad .app-header {
+      padding-top: max(0.55rem, env(safe-area-inset-top));
+      padding-bottom: 0.55rem;
+    }
+    html.is-ipad .app-header h1 {
+      font-size: 16px !important;
+    }
+    html.is-ipad #audioStatusBadge {
+      font-size: 12px !important;
+      padding: 4px 10px !important;
+    }
+    html.is-ipad #panicBtn {
+      font-size: 13px !important;
+      padding: 7px 16px !important;
+    }
+    /* Larger OLED & Controls for comfortable iPad touch */
+    html.is-ipad .oled-card {
+      padding: 12px 14px !important;
+    }
+    html.is-ipad #oledTempMode,
+    html.is-ipad #oledKeyBadge,
+    html.is-ipad #oledTransBadge {
+      font-size: 12px !important;
+      padding: 3px 9px !important;
+    }
+    html.is-ipad #oledChordName {
+      font-size: 28px !important;
+    }
+    html.is-ipad #oledChordSub {
+      font-size: 13px !important;
+    }
+    html.is-ipad #oledPitchHz {
+      font-size: 22px !important;
+    }
+    html.is-ipad #compareTempBtn {
+      font-size: 12.5px !important;
+      padding: 6px 12px !important;
+    }
+    html.is-ipad .ctrl-card {
+      padding: 12px 14px !important;
+      gap: 10px !important;
+    }
+    html.is-ipad .ctrl-card .ctrl-row-divider {
+      padding-top: 10px !important;
+    }
+    html.is-ipad #tempButtons button,
+    html.is-ipad #transposeButtons button {
+      padding-top: 9px !important;
+      padding-bottom: 9px !important;
+      font-size: 13px !important;
+    }
+    html.is-ipad #keyButtons button {
+      padding-top: 9px !important;
+      padding-bottom: 9px !important;
+      font-size: 13px !important;
+    }
+    html.is-ipad .pitch-preset {
+      font-size: 12px !important;
+      padding: 3px 9px !important;
+    }
+    html.is-ipad #pitchDownBtn,
+    html.is-ipad #pitchUpBtn {
+      width: 36px !important;
+      height: 36px !important;
+      font-size: 16px !important;
+    }
+    /* Larger Tab Bar & Tab Contents */
+    html.is-ipad .tab-bar-wrap .tab-btn {
+      padding: 9px 15px !important;
+      font-size: 13.5px !important;
+    }
+    html.is-ipad .tab-content-wrap {
+      padding: 12px 14px !important;
+    }
+    html.is-ipad #voiceButtons button,
+    html.is-ipad #holdButtons button {
+      padding-top: 10px !important;
+      padding-bottom: 10px !important;
+      font-size: 13px !important;
+    }
+    html.is-ipad #chordPadGrid button {
+      padding-top: 10px !important;
+      padding-bottom: 10px !important;
+      font-size: 13px !important;
+    }
+    html.is-ipad #padModeMaj,
+    html.is-ipad #padModeMin,
+    html.is-ipad #droneRootBtn,
+    html.is-ipad #cadencePlayBtn {
+      font-size: 12.5px !important;
+      padding: 7px 12px !important;
+    }
+    html.is-ipad #metroToggleBtn,
+    html.is-ipad #tunerToggleBtn,
+    html.is-ipad #recToggleBtn {
+      padding: 12px 18px !important;
+      font-size: 13.5px !important;
+    }
+    html.is-ipad .metro-delta {
+      padding: 4px 10px !important;
+      font-size: 13px !important;
+    }
+    html.is-ipad #tapTempoBtn {
+      padding: 4px 8px !important;
+      font-size: 11.5px !important;
+    }
+    html.is-ipad #timeSigSelect,
+    html.is-ipad #subdivSelect,
+    html.is-ipad #metroToneSelect,
+    html.is-ipad #recSourceSelect {
+      font-size: 13px !important;
+      padding: 6px 8px !important;
+    }
+    html.is-ipad #micCheckBtn,
+    html.is-ipad #tunerSensBtn,
+    html.is-ipad .rec-rate-btn,
+    html.is-ipad #recDownloadBtn,
+    html.is-ipad #recClearBtn {
+      font-size: 12px !important;
+      padding: 5px 10px !important;
+    }
+    /* Slightly larger slider thumbs for effortless iPad touch dragging */
+    html.is-ipad .hw-slider {
+      height: 8px;
+    }
+    html.is-ipad .hw-slider::-webkit-slider-thumb {
+      width: 22px;
+      height: 22px;
+    }
+    /* Larger Keyboard Toolbar & Balanced (Less Elongated) Piano Height on iPad */
+    html.is-ipad #octDownBtn,
+    html.is-ipad #octUpBtn,
+    html.is-ipad .oct-span-btn,
+    html.is-ipad #labelToggleBtn {
+      font-size: 12.5px !important;
+      padding: 6px 11px !important;
+    }
+    html.is-ipad #octRangeLabel {
+      font-size: 13.5px !important;
+    }
+    html.is-ipad .piano-container {
+      min-height: 175px;
+    }
+
     /* Custom scrollbar for compact panels */
     ::-webkit-scrollbar {
       width: 6px;
@@ -416,7 +565,7 @@
       </div>
       <div class="min-w-0">
         <div class="flex items-center gap-1.5">
-          <h1 class="text-xs sm:text-sm font-bold tracking-wide text-white leading-none truncate">HARMONY DIRECTOR <span class="text-cyan-400">PRO</span></h1>
+          <h1 class="text-xs sm:text-sm font-bold tracking-wide text-white leading-none truncate">ハモナビ <span class="text-cyan-400">HamoNavi</span></h1>
           <button id="audioStatusBadge" type="button" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 whitespace-nowrap shrink-0 cursor-pointer">タップで音声ON</button>
         </div>
         <p class="compact-hide-short text-[10px] text-slate-400 hidden lg:block mt-0.5">純正律・移調・カデンツ・メトロノーム・チューナー・録音統合コンソール</p>
@@ -576,8 +725,8 @@
           <div class="md:col-span-3">
             <div class="text-[9px] sm:text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">ホールド動作 (HOLD)</div>
             <div class="grid grid-cols-3 gap-1" id="holdButtons">
-              <button type="button" data-hold="off" class="hw-btn py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold">OFF</button>
-              <button type="button" data-hold="toggle" class="hw-btn active-amber py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold" title="鍵盤を押すごとにON/OFFを切り替え（ドローン・和音積み上げ向け）">トグル</button>
+              <button type="button" data-hold="off" class="hw-btn active-amber py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold">OFF</button>
+              <button type="button" data-hold="toggle" class="hw-btn py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold" title="鍵盤を押すごとにON/OFFを切り替え（ドローン・和音積み上げ向け）">トグル</button>
               <button type="button" data-hold="chord" class="hw-btn py-1.5 px-1 rounded-lg text-[10px] sm:text-[11px] font-bold" title="指を離しても和音を維持し、次の押鍵で切り替えます">和音維持</button>
             </div>
           </div>
@@ -957,7 +1106,7 @@
         keyRoot: 10,              // Default B♭ (10) — staple for Japanese band/orchestra
         transpose: 0,             // Semitone shift for sounding vs written (0=C, -2=B♭, 3=E♭, -7=F)
         voice: 'organ',           // 'organ' | 'brass' | 'woodwind' | 'clarinet' | 'strings' | 'sine'
-        holdMode: 'toggle',       // 'off' | 'toggle' | 'chord'
+        holdMode: 'off',          // 'off' | 'toggle' | 'chord' (always starts OFF)
         masterVolume: 0.7,
         toneCutoff: 3200,
         baseOctave: 3,            // Lowest visible C octave
@@ -990,12 +1139,11 @@
 
       // Load saved preferences safely
       try {
-        const saved = JSON.parse(localStorage.getItem('hd_pro_prefs_v1') || '{}');
+        const saved = JSON.parse(localStorage.getItem('hamonavi_prefs_v1') || localStorage.getItem('hd_pro_prefs_v1') || '{}');
         if (saved.a4Pitch >= 430 && saved.a4Pitch <= 450) state.a4Pitch = saved.a4Pitch;
         if (['equal', 'just_major', 'just_minor', 'auto_just'].includes(saved.temperament)) state.temperament = saved.temperament;
         if (typeof saved.keyRoot === 'number' && saved.keyRoot >= 0 && saved.keyRoot < 12) state.keyRoot = saved.keyRoot;
         if (['organ', 'brass', 'woodwind', 'clarinet', 'strings', 'sine'].includes(saved.voice)) state.voice = saved.voice;
-        if (['off', 'toggle', 'chord'].includes(saved.holdMode)) state.holdMode = saved.holdMode;
         if (['en', 'do'].includes(saved.labelMode)) state.labelMode = saved.labelMode;
         if (['electronic_high', 'electronic_std', 'woodblock', 'rimshot', 'bell'].includes(saved.metroTone)) state.metroTone = saved.metroTone;
         if ([0, 1, 2, 3, 4, 5, 6].includes(saved.beatsPerBar)) state.beatsPerBar = saved.beatsPerBar;
@@ -1007,7 +1155,7 @@
 
       function savePrefs() {
         try {
-          localStorage.setItem('hd_pro_prefs_v1', JSON.stringify({
+          localStorage.setItem('hamonavi_prefs_v1', JSON.stringify({
             a4Pitch: state.a4Pitch,
             temperament: state.temperament,
             keyRoot: state.keyRoot,
@@ -1045,8 +1193,12 @@
       let chordHoldNeedsClear = false;
       let cadenceTimerIds = [];
 
-      const isIOSDevice = /iPad|iPhone|iPod/.test(navigator.userAgent || '') ||
-        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isIPadDevice = /iPad/.test(navigator.userAgent || '') ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1 && Math.min(window.screen.width, window.screen.height) >= 700);
+      const isIOSDevice = isIPadDevice || /iPhone|iPod/.test(navigator.userAgent || '');
+      if (isIPadDevice) {
+        document.documentElement.classList.add('is-ipad');
+      }
       let iosAudioUnlocked = false;
       let iosUnlockEl = null;
 
@@ -2562,7 +2714,7 @@
           recMicSrc.connect(recMicGainNode);
           recMicGainNode.connect(recSumNode);
 
-          // Optional tap from Harmony Director synth/metronome output
+          // Optional tap from HamoNavi synth/metronome output
           recAppTapGain = audioCtx.createGain();
           recAppTapGain.gain.value = state.recSource === 'mix' ? 0.85 : 0.0;
           appMixBus.connect(recAppTapGain);
@@ -2819,7 +2971,7 @@
         if (!recBlobUrl) return;
         const now = new Date();
         const pad = n => String(n).padStart(2, '0');
-        const fname = `harmony_rec_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}.wav`;
+        const fname = `hamonavi_rec_${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}${pad(now.getSeconds())}.wav`;
         const a = document.createElement('a');
         a.href = recBlobUrl;
         a.download = fname;
@@ -3146,7 +3298,7 @@
             const v = Math.max(0, Math.min(1, parseFloat(e.target.value) || 0));
             state[key] = v;
             lbl.textContent = `${Math.round(v * 100)}%`;
-            // Like a real Harmony Director fader, raising a subdivision slider activates that subdivision
+            // Raising a subdivision slider automatically activates that subdivision
             if (v > 0 && state.subdivision !== sub) {
               state.subdivision = sub;
               subdivSelectEl.value = String(sub);
@@ -3220,8 +3372,28 @@
           });
         });
 
-        // Panic / All Off
-        document.getElementById('panicBtn').addEventListener('click', allNotesOff);
+        // Panic / All Off — stops all synth notes, cadence, metronome, tuner, recording, mic check & playback
+        async function stopEverything() {
+          allNotesOff();
+          if (state.metroRunning) {
+            toggleMetronome();
+          }
+          if (state.recRunning) {
+            await toggleRecording(true);
+          }
+          if (state.micChecking) {
+            await toggleMicCheck(true);
+          }
+          if (state.tunerRunning) {
+            await toggleTuner(true);
+          }
+          const recPlayer = document.getElementById('recAudioPlayer');
+          if (recPlayer && !recPlayer.paused) {
+            try { recPlayer.pause(); } catch (e) {}
+          }
+          showToast('すべて停止しました（音・メトロノーム・録音・チューナー）');
+        }
+        document.getElementById('panicBtn').addEventListener('click', stopEverything);
 
         // Smartphone landscape-only panel fold toggle
         const landToggleBtn = document.getElementById('landPanelToggleBtn');
